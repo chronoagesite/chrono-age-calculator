@@ -1,10 +1,8 @@
-# Chronological Age Calculator – Chrome Extension
+# Chrono Age Calculator – Chrome Extension
 
-> **Calculate your exact chronological age in years, months, days, weeks, and total days — instantly from your browser toolbar.**
+> **Calculate your exact chronological age in years, months, days, weeks, and total days instantly from your browser toolbar.**
 
-A fast, lightweight, and beautifully designed Chrome Extension powered by [ChronoAgeCalculator.com](https://chronoagecalculator.com). Built with **Manifest V3** for maximum performance and security.
-
-**Keywords:** age calculator, chronological age calculator, calculate chronological age online, chronological age calculator chrome extension, exact age calculator, date of birth calculator
+A fast and lightweight Chrome Extension that calculates chronological age instantly using real calendar logic. Powered by [chronoagecalculator.com](https://chronoagecalculator.com). Built with **Manifest V3** for performance and security.
 
 ---
 
@@ -15,12 +13,10 @@ A fast, lightweight, and beautifully designed Chrome Extension powered by [Chron
 - **Leap Year Support** — Correctly handles Feb 29 and all month-length variations
 - **Auto-Save DOB** — Remembers your last entered Date of Birth for quick re-use
 - **Dark Mode** — Automatic system detection + manual toggle switch
-- **Copy to Clipboard** — One-click copy of all results with branding
+- **Copy to Clipboard** — Copy results instantly with one click
 - **Reset Button** — Instantly clear all inputs and results
 - **Keyboard Friendly** — Press Enter to calculate from any input field
-- **Premium UI** — Inter font, gradient cards, soft shadows, smooth animations
 - **Accessibility** — Full ARIA labels for screen reader support
-- **Backlinks** — Quick access to the full-featured web calculator
 
 ---
 
@@ -87,16 +83,10 @@ chronological-age-calculator-extension/
 
 ---
 
-## 🔑 SEO Keywords
-
-age calculator, chronological age calculator, calculate chronologicalage online, chronological age calculator chrome extension, exact age calculator, date of birth calculator, chronological age in days, chronological age in weeks, chronological age in months, leap year age calculator, online age calculator
-
----
-
 ## 📄 License
 
 MIT License — free to use, modify, and distribute.
 
 ---
 
-**Made with ❤️ by [ChronoAgeCalculator.com](https://chronoagecalculator.com)**
+**Made with ❤️ by chronoagecalculator (https://chronoagecalculator.com)**
