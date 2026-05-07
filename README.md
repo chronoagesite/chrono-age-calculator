@@ -26,7 +26,7 @@ A fast and lightweight Chrome Extension that calculates chronological age instan
 
 | Light Mode | Dark Mode |
 |---|---|
-| ![Light Mode](chrono age calculator 1.png) | ![Dark Mode](chrono age calculator dark mode.png) |
+| ![Light Mode](light-mode.png) | ![Dark Mode](dark-mode.png) |
 
 ---
 
