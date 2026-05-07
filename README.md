@@ -32,17 +32,24 @@ A fast and lightweight Chrome Extension that calculates chronological age instan
 
 ## 🚀 Installation (Load Unpacked)
 
-1. **Download or clone** this repository:
-   ```bash
-   git clone https://github.com/YOUR_USERNAME/chronological-age-calculator-extension.git
-   ```
-2. Open **Google Chrome** and navigate to `chrome://extensions/`
-3. Enable **Developer mode** (toggle in the top-right corner)
-4. Click **"Load unpacked"**
-5. Select the `chronological-age-calculator-extension` folder
-6. The extension icon will appear in your toolbar — click it to start!
+1. Download the project  
+   - Click the green **Code** button on GitHub  
+   - Select **Download ZIP**  
+   - Extract the folder  
 
----
+2. Open Chrome Extensions page  
+   - Go to: `chrome://extensions/`  
+
+3. Enable Developer Mode  
+   - Toggle ON (top-right corner)  
+
+4. Load the extension  
+   - Click **“Load unpacked”**  
+   - Select the extracted project folder  
+
+5. Start using it  
+   - The extension icon will appear in your Chrome toolbar  
+   - Click it to calculate your age instantly  
 
 ## 🔧 How It Works
 
