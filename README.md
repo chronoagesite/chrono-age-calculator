@@ -22,8 +22,6 @@ A fast and lightweight Chrome Extension that calculates chronological age instan
 
 ## 📸 Screenshots
 
-> _Screenshots will be added here after first release._
-
 | Light Mode | Dark Mode |
 |---|---|
 | ![Light Mode](light-mode.png) | ![Dark Mode](dark-mode.png) |
