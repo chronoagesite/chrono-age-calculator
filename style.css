@@ -1,0 +1,532 @@
+/* ═══════════════════════════════════════════════════════════
+   Chronological Age Calculator – Chrome Extension
+   by ChronoAgeCalculator.com
+   Premium UI with dark mode, animations, glassmorphism
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Design Tokens (Light) ─────────────────────────────── */
+:root {
+  --bg: #f4f6fb;
+  --bg-surface: #ffffff;
+  --bg-hover: #eef1f8;
+  --accent: #6c5ce7;
+  --accent-hover: #5a49d6;
+  --accent-soft: rgba(108, 92, 231, 0.09);
+  --accent-glow: rgba(108, 92, 231, 0.35);
+  --card-bg: linear-gradient(135deg, #6c5ce7 0%, #a78bfa 100%);
+  --text: #1e2030;
+  --text-2: #64748b;
+  --text-3: #94a3b8;
+  --text-inv: #ffffff;
+  --link: #6c5ce7;
+  --border: #e2e6ef;
+  --border-focus: #6c5ce7;
+  --err: #ef4444;
+  --err-bg: #fef2f2;
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, .04);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, .06);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, .08);
+  --shadow-accent: 0 4px 14px var(--accent-glow);
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 18px;
+  --font: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* ── Design Tokens (Dark) ──────────────────────────────── */
+[data-theme="dark"] {
+  --bg: #0c0e16;
+  --bg-surface: #161927;
+  --bg-hover: #1e2238;
+  --accent: #a78bfa;
+  --accent-hover: #8b6ff2;
+  --accent-soft: rgba(167, 139, 250, 0.1);
+  --accent-glow: rgba(124, 58, 237, 0.45);
+  --card-bg: linear-gradient(135deg, #7c3aed 0%, #a78bfa 100%);
+  --text: #f1f5f9;
+  --text-2: #94a3b8;
+  --text-3: #64748b;
+  --link: #a78bfa;
+  --border: #252a40;
+  --border-focus: #a78bfa;
+  --err: #f87171;
+  --err-bg: rgba(239, 68, 68, 0.12);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, .15);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, .25);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, .35);
+  --shadow-accent: 0 4px 14px var(--accent-glow);
+}
+
+/* ── Reset & Base ──────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box
+}
+
+html {
+  font-size: 14px
+}
+
+body {
+  width: 340px;
+  min-height: 100px;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px
+}
+
+/* ── Header ────────────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 10px
+}
+
+.logo-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--card-bg);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-accent);
+  flex-shrink: 0;
+}
+
+.title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.2
+}
+
+.subtitle {
+  font-size: .68rem;
+  color: var(--text-2);
+  font-weight: 400
+}
+
+.subtitle strong {
+  color: var(--link);
+  font-weight: 600
+}
+
+/* ── Theme Toggle ──────────────────────────────────────── */
+.theme-toggle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--text-2);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all .2s ease;
+  flex-shrink: 0;
+}
+
+.theme-toggle:hover {
+  background: var(--bg-hover);
+  color: var(--accent);
+  border-color: var(--accent)
+}
+
+.icon-moon {
+  display: none
+}
+
+[data-theme="dark"] .icon-sun {
+  display: none
+}
+
+[data-theme="dark"] .icon-moon {
+  display: block
+}
+
+/* ── Inputs ────────────────────────────────────────────── */
+.input-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px
+}
+
+.field label {
+  font-size: .75rem;
+  font-weight: 600;
+  color: var(--text-2);
+  letter-spacing: .02em;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.field .optional {
+  font-weight: 400;
+  color: var(--text-3);
+  font-size: .68rem
+}
+
+.field-icon {
+  flex-shrink: 0;
+  opacity: .55
+}
+
+.field input[type="date"] {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--bg-surface);
+  color: var(--text);
+  font-size: .88rem;
+  font-family: var(--font);
+  transition: border-color .2s, box-shadow .2s;
+  outline: none;
+}
+
+.field input[type="date"]:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.field input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: .55
+}
+
+[data-theme="dark"] .field input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1)
+}
+
+/* ── Buttons ───────────────────────────────────────────── */
+.btn-row {
+  display: flex;
+  gap: 8px
+}
+
+.btn-primary {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 11px 16px;
+  border: none;
+  border-radius: var(--r-sm);
+  background: var(--accent);
+  color: var(--text-inv);
+  font-size: .88rem;
+  font-weight: 600;
+  font-family: var(--font);
+  cursor: pointer;
+  transition: all .2s ease;
+  box-shadow: var(--shadow-accent);
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px)
+}
+
+.btn-primary:active {
+  transform: scale(.98) translateY(0)
+}
+
+.btn-primary:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px
+}
+
+.btn-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--r-sm);
+  border: 1.5px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--text-2);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all .2s ease;
+  flex-shrink: 0;
+}
+
+.btn-icon:hover {
+  background: var(--bg-hover);
+  color: var(--err);
+  border-color: var(--err)
+}
+
+/* ── Error ─────────────────────────────────────────────── */
+.error-msg {
+  font-size: .76rem;
+  color: var(--err);
+  background: var(--err-bg);
+  padding: 8px 12px;
+  border-radius: var(--r-sm);
+  display: none;
+  animation: fadeIn .25s ease;
+}
+
+.error-msg.visible {
+  display: block
+}
+
+/* ── Results ───────────────────────────────────────────── */
+.results-section {
+  animation: slideUp .35s cubic-bezier(.22, 1, .36, 1)
+}
+
+.results-section.hidden {
+  display: none
+}
+
+.results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px
+}
+
+.results-title {
+  font-size: .75rem;
+  font-weight: 600;
+  color: var(--text-2);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+.btn-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  background: var(--bg-surface);
+  color: var(--text-2);
+  cursor: pointer;
+  font-size: .7rem;
+  font-weight: 500;
+  font-family: var(--font);
+  transition: all .2s ease;
+}
+
+.btn-copy:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft)
+}
+
+.btn-copy.copied {
+  border-color: #22c55e;
+  color: #22c55e;
+  background: rgba(34, 197, 94, .08)
+}
+
+.btn-copy .copy-icon {}
+
+.btn-copy .hidden-icon {
+  display: none
+}
+
+.btn-copy.copied .copy-icon {
+  display: none
+}
+
+.btn-copy.copied .hidden-icon {
+  display: inline
+}
+
+.result-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 10px
+}
+
+.result-card {
+  background: var(--card-bg);
+  border-radius: var(--r-md);
+  padding: 14px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  box-shadow: var(--shadow-md);
+  transition: transform .2s ease;
+}
+
+.result-card:hover {
+  transform: translateY(-2px)
+}
+
+.result-card .result-value {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--text-inv);
+  line-height: 1.1;
+}
+
+.result-card .result-label {
+  font-size: .6rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, .78);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+.result-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: var(--border);
+  border-radius: var(--r-sm);
+  overflow: hidden;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 14px;
+  background: var(--bg-surface);
+  transition: background .15s ease;
+}
+
+.detail-row:hover {
+  background: var(--bg-hover)
+}
+
+.detail-row .detail-label {
+  font-size: .78rem;
+  color: var(--text-2)
+}
+
+.detail-row .detail-value {
+  font-size: .88rem;
+  font-weight: 700;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Footer / CTAs ─────────────────────────────────────── */
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding-top: 2px
+}
+
+.btn-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid var(--accent);
+  border-radius: var(--r-sm);
+  background: var(--accent-soft);
+  color: var(--link);
+  font-size: .8rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all .2s ease;
+  font-family: var(--font);
+}
+
+.btn-cta:hover {
+  background: var(--accent);
+  color: var(--text-inv);
+  box-shadow: var(--shadow-accent);
+  transform: translateY(-1px);
+}
+
+.link-secondary {
+  font-size: .7rem;
+  color: var(--text-3);
+  text-decoration: none;
+  transition: color .2s ease;
+}
+
+.link-secondary:hover {
+  color: var(--link);
+  text-decoration: underline
+}
+
+/* ── Animations ────────────────────────────────────────── */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px)
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0)
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0
+  }
+
+  to {
+    opacity: 1
+  }
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(.5)
+  }
+
+  60% {
+    transform: scale(1.12)
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1)
+  }
+}
+
+.result-value.pop {
+  animation: popIn .4s cubic-bezier(.22, 1, .36, 1)
+}
+
+.hidden {
+  display: none !important
+}
